@@ -211,8 +211,6 @@ class RecordMemoryViewModel @Inject constructor(
     override fun onCleared() {
         super.onCleared()
         timerJob?.cancel()
-        if (audioService.isRecording) {
-            audioService.stopRecording()
-        }
+        audioService.release()
     }
 }

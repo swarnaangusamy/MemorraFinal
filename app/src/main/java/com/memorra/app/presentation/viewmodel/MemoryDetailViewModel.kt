@@ -110,6 +110,6 @@ class MemoryDetailViewModel @Inject constructor(
     override fun onCleared() {
         super.onCleared()
         progressJob?.cancel()
-        audioService.stopPlayback()
+        audioService.release()
     }
 }

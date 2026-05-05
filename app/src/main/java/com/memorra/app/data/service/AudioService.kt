@@ -12,7 +12,7 @@ import javax.inject.Singleton
 
 @Singleton
 class AudioService @Inject constructor(
-    @ApplicationContext private val context: Context
+    @param:ApplicationContext private val context: Context
 ) {
     private var recorder: MediaRecorder? = null
     private var player: MediaPlayer? = null
@@ -80,14 +80,14 @@ class AudioService @Inject constructor(
                 setDataSource(filePath)
                 prepare()
                 start()
-                isPlaying = true
+                this@AudioService.isPlaying = true
                 setOnCompletionListener {
-                    isPlaying = false
+                    this@AudioService.isPlaying = false
                     onPlaybackComplete?.invoke()
                 }
             } catch (e: IOException) {
                 e.printStackTrace()
-                isPlaying = false
+                this@AudioService.isPlaying = false
             }
         }
     }
@@ -136,7 +136,7 @@ class AudioService @Inject constructor(
     fun getRecordingAmplitude(): Int {
         return try {
             recorder?.maxAmplitude ?: 0
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             0
         }
     }

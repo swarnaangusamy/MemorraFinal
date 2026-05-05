@@ -1,12 +1,12 @@
 package com.memorra.app.presentation.ui.screens
 
-import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -35,7 +35,7 @@ fun TimelineScreen(
                 title = { Text("Timeline", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Rounded.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -116,7 +116,7 @@ fun TimelineScreen(
                                 }
                             }
                             Spacer(modifier = Modifier.width(12.dp))
-                            HorizontalDivider(
+                            Divider(
                                 modifier = Modifier.weight(1f),
                                 color = MaterialTheme.colorScheme.surfaceVariant
                             )
